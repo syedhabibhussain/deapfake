@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Deepfake Detector</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div class="card">
+    <h1>Deepfake Detection Platform</h1>
+    <p class="subtitle">Upload a file to check if it is Real or Fake</p>
+
+    <form method="post" enctype="multipart/form-data">
+      <label class="upload-box">
+        <input type="file" name="video" required hidden />
+        <span>Choose File</span>
+      </label>
+      <button type="submit" class="btn">Upload & Detect</button>
+    </form>
+
+    <div id="progressWrap" class="progress-wrap" style="display:none;">
+      <div class="progress-bar" id="progressBar"></div>
+      <p class="progress-text" id="progressText">Processing…</p>
+    </div>
+
+    {% if filename %}
+      <p class="file-name">Selected: {{ filename }}</p>
+    {% endif %}
+
+    {% if video_url %}
+      <div class="preview">
+        <video src="{{ video_url }}" controls muted></video>
+      </div>
+    {% endif %}
+
+    {% if result %}
+      <div class="result">
+        <h2>Detection Result</h2>
+        <p class="status">{{ result }}</p>
+      </div>
+    {% endif %}
+
+  </div>
+
+  <script>
+    const form = document.querySelector('form');
+    const wrap = document.getElementById('progressWrap');
+    const bar = document.getElementById('progressBar');
+    const text = document.getElementById('progressText');
+
+    if (form) {
+      form.addEventListener('submit', () => {
+        wrap.style.display = 'block';
+        let p = 0;
+        const timer = setInterval(() => {
+          p = Math.min(95, p + Math.random() * 12);
+          bar.style.width = p + '%';
+          text.textContent = 'Processing video… ' + Math.floor(p) + '%';
+        }, 300);
+
+        window.addEventListener('pageshow', () => clearInterval(timer));
+      });
+    }
+  </script>
+</body>
+</html>
